@@ -127,6 +127,214 @@ res = retriever.retrieve_deeplevel(
 在CherryStudio中配置MCP,并进行使用
 ![MCP使用](/example/example1-1.png)
 
+``` kimi生成效果
+import dash
+from dash import html, dcc, Input, Output, State, callback
+import feffery_antd_components as fac
+import dash_bootstrap_components as dbc
+import time
+
+app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
+
+# 现代登录页面设计
+app.layout = html.Div([
+    # 背景渐变效果
+    html.Div([
+        # 主容器
+        html.Div([
+            # Logo区域
+            html.Div([
+                html.Img(
+                    src="https://images.pexels.com/photos/18664364/pexels-photo-18664364/free-photo-of-rock-formation-on-sea-shore-in-greece.jpeg",
+                    style={
+                        'width': '80px',
+                        'height': '80px',
+                        'borderRadius': '50%',
+                        'marginBottom': '20px',
+                        'boxShadow': '0 8px 32px rgba(0, 0, 0, 0.1)'
+                    }
+                ),
+                html.H1("欢迎回来", style={
+                    'color': '#333',
+                    'fontSize': '28px',
+                    'fontWeight': '600',
+                    'margin': '0 0 10px 0'
+                }),
+                html.P("请登录您的账户", style={
+                    'color': '#666',
+                    'fontSize': '16px',
+                    'margin': '0'
+                })
+            ], style={'textAlign': 'center', 'marginBottom': '30px'}),
+            
+            # 登录卡片容器
+            fac.AntdCard([
+                # 标题区域
+                html.Div([
+                    fac.AntdTitle("登录", level=2, style={
+                        'margin': '0 0 25px 0',
+                        'color': '#333',
+                        'fontWeight': '600'
+                    })
+                ], style={'textAlign': 'center'}),
+                
+                # 登录表单
+                fac.AntdForm([
+                    # 用户名输入
+                    fac.AntdFormItem(
+                        fac.AntdInput(
+                            placeholder="请输入用户名",
+                            prefix=fac.AntdIcon(icon="antd-user", style={'color': '#1890ff'}),
+                            size="large",
+                            style={
+                                'borderRadius': '8px',
+                                'border': '2px solid #f0f0f0',
+                                'backgroundColor': '#fafafa',
+                                'fontSize': '16px'
+                            }
+                        ),
+                        label="用户名",
+                        labelCol={'span': 24},
+                        wrapperCol={'span': 24}
+                    ),
+                    
+                    # 密码输入
+                    fac.AntdFormItem(
+                        fac.AntdInput(
+                            placeholder="请输入密码",
+                            mode="password",
+                            prefix=fac.AntdIcon(icon="antd-lock", style={'color': '#1890ff'}),
+                            size="large",
+                            style={
+                                'borderRadius': '8px',
+                                'border': '2px solid #f0f0f0',
+                                'backgroundColor': '#fafafa',
+                                'fontSize': '16px'
+                            }
+                        ),
+                        label="密码",
+                        labelCol={'span': 24},
+                        wrapperCol={'span': 24}
+                    ),
+                    
+                    # 记住密码选项
+                    fac.AntdFormItem(
+                        html.Div([
+                            fac.AntdCheckbox("记住密码", style={'color': '#666'}),
+                            html.A("忘记密码？", href="#", style={
+                                'color': '#1890ff',
+                                'textDecoration': 'none',
+                                'fontSize': '14px'
+                            })
+                        ], style={
+                            'display': 'flex',
+                            'justifyContent': 'space-between',
+                            'alignItems': 'center'
+                        }),
+                        wrapperCol={'span': 24}
+                    ),
+                    
+                    # 登录按钮
+                    fac.AntdFormItem(
+                        fac.AntdButton(
+                            "登录",
+                            type="primary",
+                            size="large",
+                            block=True,
+                            loading=False,
+                            style={
+                                'borderRadius': '8px',
+                                'background': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                                'border': 'none',
+                                'height': '50px',
+                                'fontSize': '18px',
+                                'fontWeight': '500',
+                                'boxShadow': '0 4px 15px rgba(102, 126, 234, 0.4)'
+                            }
+                        ),
+                        wrapperCol={'span': 24}
+                    )
+                ])
+            ],
+                variant="borderless",
+                hoverable=True,
+                style={
+                    'maxWidth': '400px',
+                    'margin': '0 auto',
+                    'padding': '30px',
+                    'backgroundColor': 'white',
+                    'borderRadius': '20px',
+                    'boxShadow': '0 10px 40px rgba(0, 0, 0, 0.1)',
+                    'backdropFilter': 'blur(10px)',
+                    'backgroundColor': 'rgba(255, 255, 255, 0.95)'
+                }
+            ),
+            
+            # 注册链接
+            html.Div([
+                html.P("还没有账户？", style={'color': '#666', 'margin': '0'}),
+                html.A("立即注册", href="#", style={
+                    'color': '#1890ff',
+                    'textDecoration': 'none',
+                    'marginLeft': '10px',
+                    'fontWeight': '500'
+                })
+            ], style={
+                'textAlign': 'center',
+                'marginTop': '20px'
+            })
+        ], style={
+            'maxWidth': '500px',
+            'margin': '0 auto',
+            'padding': '40px 20px'
+        })
+    ], style={
+        'minHeight': '100vh',
+        'background': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        'fontFamily': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        'position': 'relative',
+        'overflow': 'hidden'
+    }),
+    
+    # 鼠标移动视差效果
+    html.Div(style={
+        'position': 'absolute',
+        'top': 0,
+        'left': 0,
+        'right': 0,
+        'bottom': 0,
+        'background': 'url("https://images.pexels.com/photos/18664364/pexels-photo-18664364/free-photo-of-rock-formation-on-sea-shore-in-greece.jpeg") center/cover',
+        'opacity': '0.1',
+        'pointerEvents': 'none'
+    })
+])
+
+# 登录回调
+@callback(
+    Output('login-button', 'loading'),
+    Output('login-button', 'children'),
+    Input('login-button', 'nClicks'),
+    State('username-input', 'value'),
+    State('password-input', 'value'),
+    prevent_initial_call=True
+)
+def handle_login(n_clicks, username, password):
+    if n_clicks:
+        # 模拟登录过程
+        time.sleep(2)
+        
+        if username and password:
+            return False, "登录成功!"
+        else:
+            return False, "请输入用户名和密码"
+    
+    return False, "登录"
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+```
+
 
 ![生成效果](/example/example1-2.png)
 
