@@ -26,6 +26,7 @@
 
 
 ## 项目架构
+```
 KGFac4LLM/ 
 ├── cache/ # 缓存数据目录 
 ├── config/ # 配置文件目录 
@@ -49,7 +50,7 @@ KGFac4LLM/
 │ ├── chromaorm.py # Chroma向量数据库ORM 
 │ └── neo4jorm.py # Neo4j图数据库ORM 
 └── README.md
-
+```
 
 ## MCP接口
 
@@ -124,8 +125,12 @@ res = retriever.retrieve_deeplevel(
 
 ### MCP使用
 在CherryStudio中配置MCP,并进行使用
-[MCP使用](/example/example1-1.png)
-[生成效果](/example/example1-2.png)
+![MCP使用](/example/example1-1.png)
+
+
+![生成效果](/example/example1-2.png)
+
+
 
 
 ## TODO
