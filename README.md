@@ -1,13 +1,13 @@
 # KGFac4LLM - 基于知识图谱的Dash FAC组件文档检索系统
 
-本项目是一个基于知识图谱(KG)和向量检索(RAG)技术构建的Dash的feffery-antd-components组件知识库系统，旨在增强大语言模型(LLM)在生成Dash代码方面的能力。
+本项目是一个基于知识图谱(KG)和知识增强检索(RAG)技术构建的Dash的**feffery-antd-components**组件知识库系统，旨在增强大语言模型在生成Dash代码方面的能力。
 
 ## 项目概述
 
 该系统整合了三大Dash组件库文档：
-- **feffery-antd-components** (FAC)：基于Ant Design的丰富UI组件库
-- **feffery-utils-components** (FUC)：实用功能组件集合
-- **feffery-antd-charts** (FACT)：数据可视化图表组件库
+- **feffery-antd-components** (FAC)：基于Ant Design的Dash组件库
+- **feffery-utils-components** (FUC)：实用功能Dash组件集合
+- **feffery-antd-charts** (FACT)：数据可视化图表Dash组件库
 
 通过知识图谱和嵌入向量技术，为LLM提供外部知识支持，提升其生成高质量Dash应用程序的能力。
 
@@ -80,9 +80,22 @@ docker run -d \
   -p 7474:7474 -p 7687:7687 \
   -v $PWD/data:/data \
   -v $PWD/logs:/logs \
-  -e NEO4J_AUTH=user/password \
+  -e NEO4J_AUTH=neo4j/password \
   -e NEO4J_PLUGINS='["apoc"]' \
   neo4j:5.26.13-community-bullseye
+```
+
+#### ChromaDB服务端模式
+建议通过Docker安装
+```
+docker run -d --name chroma \
+  -p 8000:8000 \
+  -v chroma_data:/chroma/chroma \
+  -e IS_PERSISTENT=TRUE \
+  -e CHROMA_SERVER_AUTHN_PROVIDER=chromadb.auth.token_authn.TokenAuthenticationServerProvider \
+  -e CHROMA_SERVER_AUTHN_CREDENTIALS=password \
+  --restart=always \
+  ghcr.io/chroma-core/chroma:0.6.3
 ```
 
 #### 项目启动
@@ -93,9 +106,14 @@ docker run -d \
 cp .env.example .env
 vim .env
 ``` 
-4. 初始化数据库：运行 `python store/init_db.py`
+4. 导入数据：运行 `python demo/initdata.py`
 
 5. 若启用MCP则服务：`python mcpserver/app.py`
+
+## 图谱构建
+基于三份基础文档，使用LLM进行提取，最终共构建图谱节点3617个，关系9576个。
+![图谱示例](/example/demo_graph.png)
+
 
 ## 使用示例
 
@@ -342,5 +360,6 @@ if __name__ == '__main__':
 
 
 ## TODO
-- [ ] 添加服务端向量数据库支持
+- [x] 添加Chroma服务端向量数据库支持
+- [ ] 添加其他向量数据库支持
 - [ ] 添加知识图谱构建的支持：从项目中提取案例并丰富图谱

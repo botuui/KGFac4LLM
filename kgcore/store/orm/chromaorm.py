@@ -156,65 +156,6 @@ def preprocess_expressions(*expressions: Expression) -> Optional[Dict[str, Any]]
     return where
 
 
-# ==================== DatabaseEngine ====================
-
-class ChromaDatabase:
-    def __init__(
-        self,
-        path: Optional[str] = None,
-
-    ):
-        self.path = path
-        self._client: Optional[chromadb.Client] = None
-        self._connected = False
-
-        self.connect()
-
-    def connect(self) -> None:
-        """Establish connection to SeekDB server or local file."""
-        if self._connected:
-            return
-
-        try:
-
-            self._client = chromadb.PersistentClient(
-                path = self.path
-            )
-
-            self._connected = True
-        except Exception as e:
-            raise ConnectionError(f"Failed to connect to SeekDB: {e}") from e
-
-    def close(self) -> None:
-        self._client = None
-        self._connected = False
-
-    def __enter__(self):
-        self.connect()
-        return self
-
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        self.close()
-
-    def _ensure_connected(self):
-        if not self._connected:
-            self.connect()
-
-    def get_collection(self, 
-                       name: str, 
-                       embedding_function: Optional[EmbeddingFunction] = None,
-                    ) -> chromadb.Collection:
-        return self._client.get_or_create_collection(name=name, embedding_function=embedding_function)
-
-
-
-    # def create_models(self, models: List[Type[BaseVectorModel]]) -> None:
-    #     self._ensure_connected()
-    #     for model in models:
-    #         collection = self._collection
-
-            
-
 # ==================== Field ====================
 class Field:
     """字段描述器"""

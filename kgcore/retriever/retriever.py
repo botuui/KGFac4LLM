@@ -1,10 +1,9 @@
 
-from store.models import Tag, Case, Component, Chunk
-from store.schemas import CaseEntity, TagEntity, ComponentEntity
+from ..store.models import Tag, Case, Component, Chunk
+from ..store.schemas import CaseEntity, TagEntity, ComponentEntity
 from typing import List, Union, Literal
-from kbretriever.reranker import SiliconFlowReranker
+from ..utils.rerank_utils import SiliconFlowReranker
 from config import settings
-import pandas as pd
 
 
 class Retriever:

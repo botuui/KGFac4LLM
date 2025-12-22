@@ -1,7 +1,7 @@
 from . import BaseGraghEdgeModel, BaseGraghNodeModel, VectorModel
 from .orm.neo4jorm import Field as GraphField
 from .orm.chromaorm import Field as VectorField
-from .utils import SiliconFlowEmbeddingFunction
+from ..utils.chroma_utils import SiliconFlowEmbeddingFunction
 
 class Tag(BaseGraghNodeModel):
     tag_id = GraphField(primary_key=True)

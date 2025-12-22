@@ -23,8 +23,15 @@ class Settings(BaseSettings):
     # siliconflow
     SILICONFLOW_API_KEY: str
 
+
+    CHROMADB_MODE: Literal["local", "http"] = "local"
     ## Local ChromaDB Path
     CHROMADB_LOCAL_PATH: str
+
+    ## HTTP CHromaDB Client
+    CHROMADB_HOST: str
+    CHROMADB_PORT: int
+    CHROMADB_AUTH_CREDENTIALS: str
 
 
 

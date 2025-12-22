@@ -4,7 +4,7 @@ import sys
 sys.path.append( os.getcwd() )
 
 
-from kbretriever.retriever import Retriever
+from kgcore import Retriever
 
 retriever = Retriever()
 ### ==================================  基础语义搜索  ==================================

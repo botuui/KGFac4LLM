@@ -1,10 +1,15 @@
+import os
+import sys
+
+sys.path.append( os.getcwd() )
+
 
 import json
-from store.init_db import init_db
-from store.models import Case, Tag, Component, Related, Chunk
-from store.schemas import TagEntity, CaseEntity, ComponentEntity, ChunkSchema
+from kgcore.store.init_db import init_db
+from kgcore.store.models import Case, Tag, Component, Related, Chunk
+from kgcore.store.schemas import TagEntity, CaseEntity, ComponentEntity, ChunkSchema
 from tqdm import tqdm
-from kbforge.xml_parse import parse_case_xml, parse_component_xml
+from kgcore.utils.xml_parse import parse_case_xml, parse_component_xml
 import pandas as pd
 import datetime
 
@@ -171,11 +176,6 @@ for task in tqdm(offline_extract_logs, total=len(offline_extract_logs), desc="Bu
                     tag, cas, 
                     {"update_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S") }
                     ])
-
-
-
-
-
 
 
 

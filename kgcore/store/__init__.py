@@ -1,5 +1,6 @@
 from .orm.neo4jorm import Neo4jEngine, BaseEdgeModel, BaseNodeModel
-from .orm.chromaorm import ChromaDatabase, BaseVectorModel
+from .orm.chromaorm import BaseVectorModel
+from .orm.engines import LocalChromaEngine, HTTPChromaEngine
 
 from config import settings
 
@@ -11,7 +12,10 @@ def get_graph_engine():
 
 ### ===========  向量数据库  ===========
 def get_vector_database():
-    return ChromaDatabase(settings.CHROMADB_LOCAL_PATH)
+    if settings.CHROMADB_MODE == "local":
+        return LocalChromaEngine(settings.CHROMADB_LOCAL_PATH)
+    else:
+        return HTTPChromaEngine(settings.CHROMADB_HOST, settings.CHROMADB_PORT, settings.CHROMADB_AUTH_CREDENTIALS)
 
 
 

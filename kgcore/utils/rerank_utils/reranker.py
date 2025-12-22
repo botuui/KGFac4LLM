@@ -10,11 +10,9 @@ class RerankResultSchema(BaseModel):
     score: float
 
 
-
 class BaseRanker:
     def rerank(self, query: str, documents: List[str]) -> List[RerankResultSchema]:
         return []
-
 
 
 class SiliconFlowReranker(BaseRanker):
